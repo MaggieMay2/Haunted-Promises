@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Haunted Promises — Test Runner</title>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #0B1026;
+      color: #C8D3F0;
+      margin: 0;
+      padding: 32px 24px;
+    }
+
+    h1 {
+      font-family: Georgia, serif;
+      font-size: 1.8rem;
+      color: #E6ECFF;
+      margin-bottom: 8px;
+    }
+
+    .summary {
+      font-size: 1.1rem;
+      margin-bottom: 24px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+
+    .summary--all-pass {
+      background: rgba(245, 217, 139, 0.15);
+      color: #F5D98B;
+      border: 1px solid rgba(245, 217, 139, 0.3);
+    }
+
+    .summary--some-fail {
+      background: rgba(232, 139, 155, 0.15);
+      color: #E88B9B;
+      border: 1px solid rgba(232, 139, 155, 0.3);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      max-width: 800px;
+    }
+
+    th {
+      text-align: left;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #8C98BD;
+      padding: 8px 12px;
+      border-bottom: 1px solid rgba(200, 214, 255, 0.12);
+    }
+
+    td {
+      padding: 10px 12px;
+      font-size: 14px;
+      border-bottom: 1px solid rgba(200, 214, 255, 0.07);
+      vertical-align: top;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .badge--pass {
+      background: rgba(100, 220, 140, 0.15);
+      color: #7CE8A0;
+      border: 1px solid rgba(100, 220, 140, 0.3);
+    }
+
+    .badge--fail {
+      background: rgba(232, 139, 155, 0.15);
+      color: #E88B9B;
+      border: 1px solid rgba(232, 139, 155, 0.3);
+    }
+
+    .error-msg {
+      margin-top: 4px;
+      font-size: 12px;
+      color: #E88B9B;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🌙 Haunted Promises — Test Runner</h1>
+
+  <script src="../js/judgement.js"></script>
+  <script src="./judgement.test.js"></script>
+
+  <script>
+    (function renderResults() {
+      var results = window.testResults || [];
+      var passed  = results.filter(function (r) { return r.passed; }).length;
+      var total   = results.length;
+
+      // Summary line
+      var summary = document.createElement('div');
+      summary.className = 'summary ' + (passed === total ? 'summary--all-pass' : 'summary--some-fail');
+      summary.textContent = passed + ' / ' + total + ' tests passed';
+      document.body.appendChild(summary);
+
+      // Results table
+      var table = document.createElement('table');
+
+      var thead = document.createElement('thead');
+      thead.innerHTML = '<tr><th>#</th><th>Test name</th><th>Result</th></tr>';
+      table.appendChild(thead);
+
+      var tbody = document.createElement('tbody');
+
+      results.forEach(function (result, index) {
+        var tr = document.createElement('tr');
+
+        var tdNum = document.createElement('td');
+        tdNum.textContent = index + 1;
+
+        var tdName = document.createElement('td');
+        tdName.textContent = result.name;
+        if (!result.passed && result.error) {
+          var errDiv = document.createElement('div');
+          errDiv.className = 'error-msg';
+          errDiv.textContent = result.error;
+          tdName.appendChild(errDiv);
+        }
+
+        var tdBadge = document.createElement('td');
+        var badge = document.createElement('span');
+        badge.className = 'badge ' + (result.passed ? 'badge--pass' : 'badge--fail');
+        badge.textContent = result.passed ? 'PASS' : 'FAIL';
+        tdBadge.appendChild(badge);
+
+        tr.appendChild(tdNum);
+        tr.appendChild(tdName);
+        tr.appendChild(tdBadge);
+        tbody.appendChild(tr);
+      });
+
+      table.appendChild(tbody);
+      document.body.appendChild(table);
+    })();
+  </script>
+
+</body>
+</html>
