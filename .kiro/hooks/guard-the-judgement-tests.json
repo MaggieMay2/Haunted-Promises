@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Guard the judgement tests",
+      "trigger": "PostFileSave",
+      "action": {
+        "type": "agent",
+        "prompt": "When js/judgement.js is saved, check that tests/judgement.test.js still covers every rule in Requirement 6 (active, kept, broken, grace day boundaries). If a rule is missing a test, add the test. Then remind me to open tests/tests.html to confirm all tests pass."
+      },
+      "description": "When js/judgement.js is saved, check that tests/judgement.test.js still covers every rule in Requirement 6 (active, kept, broken, grace day boundaries). If a rule is missing a test, add the test. Then remind me to open tests/tests.html to confirm all tests pass.",
+      "matcher": "judgement\\.js$",
+      "enabled": true
+    }
+  ]
+}
